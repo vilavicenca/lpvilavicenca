@@ -605,7 +605,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   (function(){
     // Uma tag do GTM reescreve os links de WhatsApp sem o código de origem.
     // Aqui o link certo é fixado e recolocado sempre que algo o alterar.
-    var URL_WA = 'https://wa.me/5548988442348?text=Oi!%20Vi%20a%20p%C3%A1gina%20de%20ver%C3%A3o%20no%20site%20e%20quero%20saber%20as%20datas.%20(ref%20VSI)';
+    // Código de origem: VSI por padrão. Um anúncio pode trazer o seu em ?ref=CÓDIGO.
+    // Só valem os códigos desta lista; qualquer outro valor é ignorado e sai VSI.
+    var CODIGOS = {
+      VSI:   'Oi! Vi a página de verão no site e quero saber as datas. (ref VSI)',   // sem parâmetro: orgânico, link direto, bio
+      VA1FP: 'Oi! Vi a página de verão no site e quero saber as datas. (ref VA1FP)'  // anúncio do Refúgio, público frio amplo, destino página
+    };
+    var REF = 'VSI';
+    try {
+      var p = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
+      if (Object.prototype.hasOwnProperty.call(CODIGOS, p)) { REF = p; sessionStorage.setItem('vv_ref_verao', p); }
+      else {
+        var g = sessionStorage.getItem('vv_ref_verao');
+        if (g && Object.prototype.hasOwnProperty.call(CODIGOS, g)) REF = g;
+      }
+    } catch (e) {}
+    var URL_WA = 'https://wa.me/5548988442348?text=' + encodeURIComponent(CODIGOS[REF]);
     document.querySelectorAll('[data-wa]').forEach(function(el){
       el.setAttribute('href', URL_WA);
       el.setAttribute('target', '_blank');
@@ -616,7 +631,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       el.addEventListener('click', function(){
         if (el.getAttribute('href') !== URL_WA) el.setAttribute('href', URL_WA);
         window.dataLayer = window.dataLayer || [];
-        dataLayer.push({'event': 'whatsapp_click', 'whatsapp_ref': 'VSI'});
+        dataLayer.push({'event': 'whatsapp_click', 'whatsapp_ref': REF});
       }, true);
     });
   })();
