@@ -603,11 +603,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   })();
 
   (function(){
+    // Uma tag do GTM reescreve os links de WhatsApp sem o código de origem.
+    // Aqui o link certo é fixado e recolocado sempre que algo o alterar.
+    var URL_WA = 'https://wa.me/5548988442348?text=Oi!%20Vi%20a%20p%C3%A1gina%20de%20ver%C3%A3o%20no%20site%20e%20quero%20saber%20as%20datas.%20(ref%20VSI)';
     document.querySelectorAll('[data-wa]').forEach(function(el){
+      el.setAttribute('href', URL_WA);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+      new MutationObserver(function(){
+        if (el.getAttribute('href') !== URL_WA) el.setAttribute('href', URL_WA);
+      }).observe(el, {attributes:true, attributeFilter:['href']});
       el.addEventListener('click', function(){
+        if (el.getAttribute('href') !== URL_WA) el.setAttribute('href', URL_WA);
         window.dataLayer = window.dataLayer || [];
-        dataLayer.push({'event':'whatsapp_click','whatsapp_ref':'VSI'});
-      });
+        dataLayer.push({'event': 'whatsapp_click', 'whatsapp_ref': 'VSI'});
+      }, true);
     });
   })();
 

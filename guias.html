@@ -622,16 +622,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <script>
-  // WhatsApp: todos os botões desta página usam um código só, ST0 (o link já vem pronto no HTML).
-  // Aqui só abrimos em nova aba e registramos o clique.
   (function(){
+    // Uma tag do GTM reescreve os links de WhatsApp sem o código de origem.
+    // Aqui o link certo é fixado e recolocado sempre que algo o alterar.
+    var URL_WA = 'https://wa.me/5548988442348?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20a%20disponibilidade.%20(ref%20ST0)';
     document.querySelectorAll('[data-wa]').forEach(function(el){
+      el.setAttribute('href', URL_WA);
       el.setAttribute('target', '_blank');
       el.setAttribute('rel', 'noopener');
+      new MutationObserver(function(){
+        if (el.getAttribute('href') !== URL_WA) el.setAttribute('href', URL_WA);
+      }).observe(el, {attributes:true, attributeFilter:['href']});
       el.addEventListener('click', function(){
+        if (el.getAttribute('href') !== URL_WA) el.setAttribute('href', URL_WA);
         window.dataLayer = window.dataLayer || [];
         dataLayer.push({'event': 'whatsapp_click', 'whatsapp_ref': 'ST0'});
-      });
+      }, true);
     });
   })();
 
