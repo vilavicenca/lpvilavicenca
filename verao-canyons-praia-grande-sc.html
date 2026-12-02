@@ -605,12 +605,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   (function(){
     // Uma tag do GTM reescreve os links de WhatsApp sem o código de origem.
     // Aqui o link certo é fixado e recolocado sempre que algo o alterar.
-    // Código de origem: VSI por padrão. Um anúncio pode trazer o seu em ?ref=CÓDIGO.
-    // Só valem os códigos desta lista; qualquer outro valor é ignorado e sai VSI.
-    var CODIGOS = {
-      VSI:   'Oi! Vi a página de verão no site e quero saber as datas. (ref VSI)',   // sem parâmetro: orgânico, link direto, bio
-      VA1FP: 'Oi! Vi a página de verão no site e quero saber as datas. (ref VA1FP)'  // anúncio do Refúgio, público frio amplo, destino página
-    };
+    // Código de origem: VSI por padrão. O link de entrada pode trazer o seu em ?ref=CÓDIGO.
+    // Só valem os códigos da lista; qualquer outro valor é ignorado e sai VSI.
+    // Todos leram a mesma página, então a frase é uma só; muda apenas o código.
+    // Não há regra automática por utm_source ou gclid: vale só o que vier em ?ref=.
+    var LISTA = [
+      'VSI',    // sem parâmetro: orgânico, link direto
+      'VA1FP',  // anúncio do Refúgio, público frio amplo, destino página
+      'VLI',    // link da bio e do HostBio
+      'VIG',    // Instagram orgânico: link em story e em post
+      'VEX',    // e-mail para ex-hóspedes
+      'GG1'     // botão "site" da ficha do Google (Google Meu Negócio)
+    ];
+    var CODIGOS = {};
+    LISTA.forEach(function(c){ CODIGOS[c] = 'Oi! Vi a página de verão no site e quero saber as datas. (ref ' + c + ')'; });
     var REF = 'VSI';
     try {
       var p = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
