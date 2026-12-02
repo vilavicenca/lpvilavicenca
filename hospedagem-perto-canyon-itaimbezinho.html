@@ -565,7 +565,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>5 chalés independentes a 31 km do Itaimbezinho</h2>
     </div>
     <div class="group-intro reveal">
-      <p>5 chalés independentes, todos com hidromassagem privativa — os chalés de luxo (Gunnera e Manicata) têm ainda vista panorâmica pro Canyon Malacara. A Vila Vicença é a base ideal pra quem quer explorar o Itaimbezinho de dia e voltar pra privacidade e conforto à noite.</p>
+      <p>5 chalés independentes, todos com hidromassagem privativa — os chalés Premium (Gunnera e Manicata) têm ainda vista panorâmica pro Canyon Malacara. A Vila Vicença é a base ideal pra quem quer explorar o Itaimbezinho de dia e voltar pra privacidade e conforto à noite.</p>
     </div>
     <div class="why-grid reveal">
       <div class="why-item">
@@ -576,7 +576,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="why-item">
         <span class="why-num">02</span>
         <h3>Vista para o Canyon Malacara</h3>
-        <p style="font-size:.92rem;color:#495337;">Nos chalés de luxo, Gunnera e Manicata, a hidromassagem e a área externa têm vista panorâmica para o canyon.</p>
+        <p style="font-size:.92rem;color:#495337;">Nos chalés Premium, Gunnera e Manicata, a hidromassagem e a área externa têm vista panorâmica para o canyon.</p>
       </div>
       <div class="why-item">
         <span class="why-num">03</span>
@@ -628,15 +628,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img src="fotos/refugio01-1.webp" alt="Chalé Refúgio da Vila Vicença com hidromassagem privativa em Praia Grande SC">
       <div class="txt">
         <span class="eyebrow">Guia de hospedagem</span>
-        <h3>Luxo ou refúgio: qual chalé é o seu?</h3>
-        <span class="arrow">Ler →</span>
-      </div>
-    </a>
-    <a class="next-card" href="pacote-romantico-serra-catarinense.html" title="Pacote Romântico na Serra Catarinense: Chalé com Hidromassagem em Praia Grande">
-      <img src="fotos/pacote-luxo-1.webp" alt="Chalé de luxo da Vila Vicença com hidromassagem, ideal para casais em Praia Grande SC">
-      <div class="txt">
-        <span class="eyebrow">Guia para casais</span>
-        <h3>3 jeitos de fugir a dois</h3>
+        <h3>Premium ou Refúgio: qual chalé é o seu?</h3>
         <span class="arrow">Ler →</span>
       </div>
     </a>
@@ -656,12 +648,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="arrow">Ler →</span>
       </div>
     </a>
-    <a class="next-card" href="feriados-prolongados-praia-grande-sc.html" title="Feriados Prolongados 2026 em Praia Grande SC: Pacote de Chalé na Serra Catarinense">
-      <img src="fotos/refugio01-1.webp" alt="Chalé Refúgio da Vila Vicença preparado para o Pacote de Feriado, com recepção especial e mínimo de 3 noites">
+    <a class="next-card" href="verao-canyons-praia-grande-sc.html" title="Verão nos Canyons — Chalés em Praia Grande – SC">
+      <img src="fotos/reveillon/gun-f42.webp" alt="Hidromassagem do chalé Gunnera embaixo da claraboia">
       <div class="txt">
-        <span class="eyebrow">Guia de feriados</span>
-        <h3>3 feriados prolongados até o fim do ano</h3>
-        <span class="arrow">Ler →</span>
+        <span class="eyebrow">Verão</span>
+        <h3>Verão nos Canyons: as diárias dos cinco chalés</h3>
+        <span class="arrow">Ver →</span>
       </div>
     </a>
   </div>
@@ -729,57 +721,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   },
   "telephone": "+5548988442348",
   "url": "https://vilavicenca.com.br",
-  "priceRange": "R$520 - R$2900"
+  "priceRange": "R$490 - R$1050"
 }
 </script>
 
 <script>
+  // WhatsApp: todos os botões desta página usam um código só, ST0 (o link já vem pronto no HTML).
+  // Aqui só abrimos em nova aba e registramos o clique.
   (function(){
-    var MSG = {
-      FN1: 'Olá! Vi o Pacote de Finados para casal (30/10 a 02/11) e quero consultar disponibilidade do Gunnera ou Manicata. (ref FN1)',
-      FN2: 'Olá! Vi o Pacote de Finados (30/10 a 02/11) e quero saber se ainda tem chalé disponível. (ref FN2)',
-      CN1: 'Olá! Vi o Pacote da Consciência Negra para casal (feriado de 20/11) e quero consultar disponibilidade do Gunnera ou Manicata. (ref CN1)',
-      CN2: 'Olá! Vi o Pacote do feriado de 20/11 e quero saber se ainda tem chalé disponível. (ref CN2)',
-      GG1: 'Olá! Encontrei a Vila Vicença no Google e quero consultar disponibilidade de um chalé de Luxo. (ref GG1)',
-      LP0: 'Olá! Vi a página de feriados no site e quero consultar disponibilidade. (ref LP0)',
-      ST0: 'Olá! Vim pelo site da Vila Vicença e quero consultar disponibilidade. (ref ST0)'
-    };
-    var CONTENT_MAP = {
-      finados_adois: 'FN1', finados_silencio: 'FN2',
-      consciencia_adois: 'CN1', consciencia_silencio: 'CN2'
-    };
-
-    var params = new URLSearchParams(window.location.search);
-    var fromContent = CONTENT_MAP[params.get('utm_content')];
-    var newRef = fromContent || ((params.get('utm_source') === 'google' || params.get('gclid')) ? 'GG1' : null);
-    if (newRef) { try { sessionStorage.setItem('vv_ref', newRef); } catch(e){} }
-
-    var ref;
-    try { ref = sessionStorage.getItem('vv_ref'); } catch(e){ ref = null; }
-    var isFeriadosPage = location.pathname.indexOf('feriados') !== -1;
-    if (!ref || !MSG[ref]) { ref = isFeriadosPage ? 'LP0' : 'ST0'; }
-
-    var finalMsg = MSG[ref];
-    var finalUrl = 'https://wa.me/5548988442348?text=' + encodeURIComponent(finalMsg);
-
-    var links = document.querySelectorAll('[data-wa]');
-    links.forEach(function(el){
-      el.setAttribute('href', finalUrl);
+    document.querySelectorAll('[data-wa]').forEach(function(el){
       el.setAttribute('target', '_blank');
       el.setAttribute('rel', 'noopener');
-
-      var mo = new MutationObserver(function(){
-        if (el.getAttribute('href') !== finalUrl) el.setAttribute('href', finalUrl);
-      });
-      mo.observe(el, {attributes:true, attributeFilter:['href']});
-
       el.addEventListener('click', function(){
-        if (el.getAttribute('href') !== finalUrl) el.setAttribute('href', finalUrl);
         window.dataLayer = window.dataLayer || [];
-        dataLayer.push({
-          'event': 'whatsapp_click',
-          'whatsapp_ref': ref
-        });
+        dataLayer.push({'event': 'whatsapp_click', 'whatsapp_ref': 'ST0'});
       });
     });
   })();
