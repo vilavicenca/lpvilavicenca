@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>
+  /* Origem Google: se a visita chegou com utm_source=google, gclid, gbraid ou wbraid,
+     guarda a marca enquanto a aba estiver aberta (sessionStorage), para a página de
+     verão (VSG) e a dos chalés (GG1) mandarem o código certo no WhatsApp. */
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      if ((q.get('utm_source') || '').toLowerCase() === 'google' || q.get('gclid') || q.get('gbraid') || q.get('wbraid'))
+        sessionStorage.setItem('vv_origem_google', '1');
+    } catch (e) {}
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guias Vila Vicença: Hospedagem e Canyons em Praia Grande SC</title>
@@ -489,14 +501,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="kicker">— Guias Vila Vicença —</p>
       <h1>Guias para planejar sua<br>estadia nos Canyons de Praia Grande – SC</h1>
       <p class="lede">Dicas práticas sobre hospedagem, Canyons e experiências na região de Praia Grande, SC — direto de quem vive aqui.</p>
-      <p class="loc">Aos pés da Serra Geral · Praia Grande, SC</p>
+      <p class="loc">Nos Canyons de Praia Grande – SC</p>
     </div>
   </div>
 </section>
 
 <div class="trust-bar">
   <div class="wrap">
-    <span><strong>5,0</strong>&nbsp;no Google</span>
+    <span><strong>4,9</strong>&nbsp;no Google</span>
     <span><strong>Superhost</strong>&nbsp;Airbnb</span>
     <span><strong>4,9</strong>&nbsp;média nas OTAs</span>
     <span><strong>31 km</strong>&nbsp;do Itaimbezinho</span>
@@ -529,7 +541,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ph" style="background-image:url('fotos/gunnera-2.webp');background-size:cover;background-position:center;min-height:220px;"></div>
         <div class="chale-body">
           <p class="chale-cap">Guia para casais</p>
-          <h3>O que torna a Vila Vicença um refúgio a dois: experiências exclusivas na Serra Geral</h3>
+          <h3>O que torna a Vila Vicença um refúgio a dois: experiências exclusivas nos Canyons</h3>
           <p>Fogo de chão privativo, refeições no chalé e um atendimento pensado pra vocês, do início ao fim da estadia.</p>
           <a class="btn" href="experiencias-exclusivas-casal-praia-grande.html">Ler o guia →</a>
         </div>
@@ -562,7 +574,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="cta-photo" style="background-image:url('fotos/capa-1.webp');"></div>
   <div class="wrap reveal center">
     <p class="kicker">Vila Vicença</p>
-    <h2>5 chalés independentes aos pés da Serra Geral</h2>
+    <h2>5 chalés independentes nos Canyons de Praia Grande – SC</h2>
     <p class="lede">Fale com a gente e ajudamos a montar sua estadia — chalé Premium ou Refúgio, casal, família ou grupo de amigos.</p>
     <div class="cta-row" style="justify-content:center;">
       <a class="btn" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20a%20disponibilidade.%20(ref%20ST0)" data-wa data-msg="Olá! Vi os guias da Vila Vicença e gostaria de consultar disponibilidade.">Consultar disponibilidade →</a>
@@ -592,7 +604,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom">
       <span>© 2026 Vila Vicença Natural Refuge. Todos os direitos reservados.</span>
       <span>Desenvolvido por VV Design</span>
-      <span>Superhost Airbnb · 5,0 Google</span>
+      <span>Superhost Airbnb · 4,9 Google</span>
     </div>
   </div>
 </footer>

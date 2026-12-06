@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>
+  /* Origem Google: se a visita chegou com utm_source=google, gclid, gbraid ou wbraid,
+     guarda a marca enquanto a aba estiver aberta (sessionStorage), para a página de
+     verão (VSG) e a dos chalés (GG1) mandarem o código certo no WhatsApp. */
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      if ((q.get('utm_source') || '').toLowerCase() === 'google' || q.get('gclid') || q.get('gbraid') || q.get('wbraid'))
+        sessionStorage.setItem('vv_origem_google', '1');
+    } catch (e) {}
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vila Vicença — Site Oficial | Chalés em Praia Grande SC</title>

@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>
+  /* Origem Google: se a visita chegou com utm_source=google, gclid, gbraid ou wbraid,
+     guarda a marca enquanto a aba estiver aberta (sessionStorage), para a página de
+     verão (VSG) e a dos chalés (GG1) mandarem o código certo no WhatsApp. */
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      if ((q.get('utm_source') || '').toLowerCase() === 'google' || q.get('gclid') || q.get('gbraid') || q.get('wbraid'))
+        sessionStorage.setItem('vv_origem_google', '1');
+    } catch (e) {}
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>O Que Torna a Vila Vicença um Refúgio a Dois: Experiências Exclusivas na Serra Geral | Vila Vicença</title>
+<title>O Que Torna a Vila Vicença um Refúgio a Dois: Experiências Exclusivas nos Canyons | Vila Vicença</title>
 <meta name="description" content="Spa no chalé, pôr do sol com vista para os cânions, refeições privativas e um atendimento pensado pra vocês: conheça o que torna a Vila Vicença uma viagem a dois completa em Praia Grande SC.">
 <link rel="canonical" href="https://www.vilavicenca.com.br/experiencias-exclusivas-casal-praia-grande.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="O Que Torna a Vila Vicença um Refúgio a Dois: Experiências Exclusivas na Serra Geral | Vila Vicença">
+<meta property="og:title" content="O Que Torna a Vila Vicença um Refúgio a Dois: Experiências Exclusivas nos Canyons | Vila Vicença">
 <meta property="og:description" content="Spa no chalé, pôr do sol com vista para os cânions, refeições privativas e um atendimento pensado pra vocês: conheça o que torna a Vila Vicença uma viagem a dois completa em Praia Grande SC.">
 <meta property="og:url" content="https://www.vilavicenca.com.br/experiencias-exclusivas-casal-praia-grande.html">
 <meta property="og:image" content="https://vilavicenca.com.br/fotos/gunnera-2.webp">
@@ -513,14 +525,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cta-row">
         <a class="btn" href="#experiencias">Conhecer as experiências →</a>
       </div>
-      <p class="loc">Aos pés da Serra Geral · Praia Grande, SC</p>
+      <p class="loc">Nos Canyons de Praia Grande – SC</p>
     </div>
   </div>
 </section>
 
 <div class="trust-bar">
   <div class="wrap">
-    <span><strong>5,0</strong>&nbsp;no Google</span>
+    <span><strong>4,9</strong>&nbsp;no Google</span>
     <span><strong>Superhost</strong>&nbsp;Airbnb</span>
     <span><strong>4,9</strong>&nbsp;média nas OTAs</span>
     <span><strong>5 chalés</strong>&nbsp;independentes</span>
@@ -536,7 +548,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Vista para os cânions, direto do seu fogo de chão privativo</h2>
     </div>
     <div class="group-intro reveal">
-      <p>Cada chalé tem seu próprio fogo de chão, num espaço externo privativo com vista para os Cânions Malacara, Índios Coroados e Churriado — o tipo de cenário que não precisa de roteiro, só de tempo. É o pôr do sol assistido em silêncio, só o casal e a Serra Geral.</p>
+      <p>Cada chalé tem seu próprio fogo de chão, num espaço externo privativo com vista para os Cânions Malacara, Índios Coroados e Churriado — o tipo de cenário que não precisa de roteiro, só de tempo. É o pôr do sol assistido em silêncio, só o casal e os Canyons.</p>
     </div>
   </div>
 </section>
@@ -564,7 +576,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Um chá, um café ou uma taça de vinho ao entardecer</h2>
     </div>
     <div class="group-intro reveal">
-      <p>Sem pressa, sem agenda. A ideia é simples: só vocês e a Serra Geral, com todo o resto do mundo esperando lá fora.</p>
+      <p>Sem pressa, sem agenda. A ideia é simples: só vocês e os Canyons, com todo o resto do mundo esperando lá fora.</p>
     </div>
   </div>
 </section>
@@ -705,7 +717,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom">
       <span>© 2026 Vila Vicença Natural Refuge. Todos os direitos reservados.</span>
       <span>Desenvolvido por VV Design</span>
-      <span>Superhost Airbnb · 5,0 Google</span>
+      <span>Superhost Airbnb · 4,9 Google</span>
     </div>
   </div>
 </footer>

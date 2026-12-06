@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>
+  /* Origem Google: se a visita chegou com utm_source=google, gclid, gbraid ou wbraid,
+     guarda a marca enquanto a aba estiver aberta (sessionStorage), para a página de
+     verão (VSG) e a dos chalés (GG1) mandarem o código certo no WhatsApp. */
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      if ((q.get('utm_source') || '').toLowerCase() === 'google' || q.get('gclid') || q.get('gbraid') || q.get('wbraid'))
+        sessionStorage.setItem('vv_origem_google', '1');
+    } catch (e) {}
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Verão nos Canyons — Chalés em Praia Grande – SC | Vila Vicença</title>
@@ -615,14 +627,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Código de origem: VSI por padrão. O link de entrada pode trazer o seu em ?ref=CÓDIGO.
     // Só valem os códigos da lista; qualquer outro valor é ignorado e sai VSI.
     // Todos leram a mesma página, então a frase é uma só; muda apenas o código.
-    // Não há regra automática por utm_source ou gclid: vale só o que vier em ?ref=.
+    // Ordem: ?ref= da lista no endereço > origem Google na visita (VSG) > código guardado > VSI.
     var LISTA = [
       'VSI',    // sem parâmetro: orgânico, link direto
       'VA1FP',  // anúncio do Refúgio, público frio amplo, destino página
       'VLI',    // link da bio e do HostBio
       'VIG',    // Instagram orgânico: link em story e em post
       'VEX',    // e-mail para ex-hóspedes
-      'GG1'     // botão "site" da ficha do Google (Google Meu Negócio)
+      'GG1',    // botão "site" da ficha do Google (Google Meu Negócio)
+      'VSG'     // visita vinda do Google (utm_source=google, gclid, gbraid ou wbraid)
     ];
     var CODIGOS = {};
     LISTA.forEach(function(c){ CODIGOS[c] = 'Oi! Vi a página de verão no site e quero saber as datas. (ref ' + c + ')'; });
@@ -630,6 +643,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     try {
       var p = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
       if (Object.prototype.hasOwnProperty.call(CODIGOS, p)) { REF = p; sessionStorage.setItem('vv_ref_verao', p); }
+      else if (sessionStorage.getItem('vv_origem_google') === '1') { REF = 'VSG'; }
       else {
         var g = sessionStorage.getItem('vv_ref_verao');
         if (g && Object.prototype.hasOwnProperty.call(CODIGOS, g)) REF = g;

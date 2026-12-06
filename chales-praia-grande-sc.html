@@ -1,10 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>
+  /* Origem Google: se a visita chegou com utm_source=google, gclid, gbraid ou wbraid,
+     guarda a marca enquanto a aba estiver aberta (sessionStorage), para a página de
+     verão (VSG) e a dos chalés (GG1) mandarem o código certo no WhatsApp. */
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      if ((q.get('utm_source') || '').toLowerCase() === 'google' || q.get('gclid') || q.get('gbraid') || q.get('wbraid'))
+        sessionStorage.setItem('vv_origem_google', '1');
+    } catch (e) {}
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chalés em Praia Grande SC | Vila Vicença - Vista para os Canyons</title>
-<meta name="description" content="5 chalés exclusivos aos pés da Serra Geral, vista para os Canyons. Reserva direta, sem taxa de OTA. WhatsApp (48) 98844-2348.">
+<meta name="description" content="5 chalés exclusivos nos Canyons de Praia Grande – SC. Reserva direta, sem taxa de OTA. WhatsApp (48) 98844-2348.">
 <link rel="canonical" href="https://www.vilavicenca.com.br/chales-praia-grande-sc.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chalés em Praia Grande SC: Guia Completo perto dos Canyons | Vila Vicença">
@@ -512,14 +524,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cta-row">
         <a class="btn" href="#premium-x-refugio">Ver o comparativo →</a>
       </div>
-      <p class="loc">Aos pés da Serra Geral · Praia Grande, SC</p>
+      <p class="loc">Nos Canyons de Praia Grande – SC</p>
     </div>
   </div>
 </section>
 
 <div class="trust-bar">
   <div class="wrap">
-    <span><strong>5,0</strong>&nbsp;no Google</span>
+    <span><strong>4,9</strong>&nbsp;no Google</span>
     <span><strong>Superhost</strong>&nbsp;Airbnb</span>
     <span><strong>4,9</strong>&nbsp;média nas OTAs</span>
     <span><strong>31 km</strong>&nbsp;do Itaimbezinho</span>
@@ -535,8 +547,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>A porta de entrada dos Canyons catarinenses</h2>
     </div>
     <div class="group-intro reveal">
-      <p>Praia Grande (SC) fica aos pés da Serra Geral, de frente para o Parque Nacional dos Aparados da Serra. É daqui que se sai para os principais cânions de Santa Catarina e do Rio Grande do Sul, e é aqui também que pousam os voos de balão que viraram um dos grandes atrativos da região — quase o ano inteiro, não só em datas fixas.</p>
-      <p>A viagem até aqui já é parte da experiência: para quem vem de Porto Alegre (209 km, principal mercado da região) ou de Florianópolis (291 km), a estrada de acesso corta a serra com vistas que preparam o visitante para o silêncio e a paisagem que encontrará no destino.</p>
+      <p>Praia Grande (SC) fica nos Canyons, de frente para o Parque Nacional dos Aparados da Serra. É daqui que se sai para os principais cânions de Santa Catarina e do Rio Grande do Sul, e é aqui também que pousam os voos de balão que viraram um dos grandes atrativos da região — quase o ano inteiro, não só em datas fixas.</p>
+      <p>A viagem até aqui já é parte da experiência: para quem vem de Porto Alegre (209 km, principal mercado da região) ou de Florianópolis (291 km), a estrada de acesso desce entre os Canyons com vistas que preparam o visitante para o silêncio e a paisagem que encontrará no destino.</p>
     </div>
   </div>
 </section>
@@ -563,7 +575,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul>
           <li>Banheira de hidromassagem privativa com vista panorâmica para o Canyon Malacara</li>
           <li>Lareira e fogo de chão</li>
-          <li>Vista aberta para a Serra Geral</li>
+          <li>Vista aberta para os Canyons</li>
           <li>Ideal para casais em busca de uma experiência romântica completa</li>
         </ul>
         <p style="font-size:.94rem;color:#495337;">Na Vila Vicença, essa categoria são os chalés Gunnera e Manicata — pensados para quem quer o inverno (ou qualquer estação) vivido com todo o conforto, sem abrir mão da vista.</p>
@@ -617,7 +629,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="why-item">
         <span class="why-num">68 km</span>
         <h3>Canyon Fortaleza</h3>
-        <p style="font-size:.92rem;color:#495337;">O mais distante dos três, com uma das vistas mais impressionantes da Serra Geral.</p>
+        <p style="font-size:.92rem;color:#495337;">O mais distante dos três, com uma das vistas mais impressionantes dos Canyons.</p>
       </div>
     </div>
   </div>
@@ -644,7 +656,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="why-item">
         <span class="why-num">03</span>
         <h3>Política de cancelamento</h3>
-        <p style="font-size:.92rem;color:#495337;">A região depende de estrada de acesso e clima de serra — vale checar a flexibilidade antes de fechar.</p>
+        <p style="font-size:.92rem;color:#495337;">A região depende de estrada de acesso e clima de montanha — vale checar a flexibilidade antes de fechar.</p>
       </div>
     </div>
   </div>
@@ -698,7 +710,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="arrow">Ler →</span>
       </div>
     </a>
-    <a class="next-card" href="experiencias-exclusivas-casal-praia-grande.html" title="O Que Torna a Vila Vicença um Refúgio a Dois: Experiências Exclusivas na Serra Geral">
+    <a class="next-card" href="experiencias-exclusivas-casal-praia-grande.html" title="O Que Torna a Vila Vicença um Refúgio a Dois: Experiências Exclusivas nos Canyons">
       <img src="fotos/gunnera-2.webp" alt="Interior do Chalé Gunnera com lareira, uma das experiências exclusivas da Vila Vicença">
       <div class="txt">
         <span class="eyebrow">Experiências a dois</span>
@@ -731,7 +743,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="cta-photo" style="background-image:url('fotos/capa-1.webp');"></div>
   <div class="wrap reveal center">
     <p class="kicker">Vila Vicença</p>
-    <h2>5 chalés independentes aos pés da Serra Geral</h2>
+    <h2>5 chalés independentes nos Canyons de Praia Grande – SC</h2>
     <p class="lede">Conte pra gente o que você procura — casal, família ou grupo de amigos — e ajudamos a escolher entre chalé Premium ou Refúgio.</p>
     <div class="cta-row" style="justify-content:center;">
       <a class="btn" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20a%20disponibilidade.%20(ref%20ST0)" data-wa data-msg="Olá! Li o guia de chalés em Praia Grande SC e gostaria de consultar disponibilidade na Vila Vicença.">Consultar disponibilidade →</a>
@@ -761,7 +773,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom">
       <span>© 2026 Vila Vicença Natural Refuge. Todos os direitos reservados.</span>
       <span>Desenvolvido por VV Design</span>
-      <span>Superhost Airbnb · 5,0 Google</span>
+      <span>Superhost Airbnb · 4,9 Google</span>
     </div>
   </div>
 </footer>
@@ -794,7 +806,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   (function(){
     // Uma tag do GTM reescreve os links de WhatsApp sem o código de origem.
     // Aqui o link certo é fixado e recolocado sempre que algo o alterar.
-    var URL_WA = 'https://wa.me/5548988442348?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20a%20disponibilidade.%20(ref%20ST0)';
+    // Visita vinda do Google (marca guardada no topo da página): GG1. Senão: ST0.
+    var REF = 'ST0';
+    try { if (sessionStorage.getItem('vv_origem_google') === '1') REF = 'GG1'; } catch (e) {}
+    var MSG = {
+      'ST0': 'Olá! Vim pelo site e quero saber a disponibilidade. (ref ST0)',
+      'GG1': 'Olá! Encontrei a Vila Vicença no Google e quero consultar disponibilidade de um chalé Premium. (ref GG1)'
+    };
+    var URL_WA = 'https://wa.me/5548988442348?text=' + encodeURIComponent(MSG[REF]);
     document.querySelectorAll('[data-wa]').forEach(function(el){
       el.setAttribute('href', URL_WA);
       el.setAttribute('target', '_blank');
@@ -805,7 +824,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       el.addEventListener('click', function(){
         if (el.getAttribute('href') !== URL_WA) el.setAttribute('href', URL_WA);
         window.dataLayer = window.dataLayer || [];
-        dataLayer.push({'event': 'whatsapp_click', 'whatsapp_ref': 'ST0'});
+        dataLayer.push({'event': 'whatsapp_click', 'whatsapp_ref': REF});
       }, true);
     });
   })();

@@ -1,32 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>
+  /* Origem Google: se a visita chegou com utm_source=google, gclid, gbraid ou wbraid,
+     guarda a marca enquanto a aba estiver aberta (sessionStorage), para a página de
+     verão (VSG) e a dos chalés (GG1) mandarem o código certo no WhatsApp. */
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      if ((q.get('utm_source') || '').toLowerCase() === 'google' || q.get('gclid') || q.get('gbraid') || q.get('wbraid'))
+        sessionStorage.setItem('vv_origem_google', '1');
+    } catch (e) {}
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Réveillon 2026/27 em Praia Grande – SC · Canyons | Vila Vicença</title>
-<meta name="description" content="Réveillon 2026/27 aos pés dos Canyons de Praia Grande – SC. Chalés Premium e Chalés Refúgio, 4 noites incluindo 31/12, café da manhã em cesta no chalé. Condições para reservas diretas até 15/11.">
+<meta name="description" content="Réveillon nos Canyons de Praia Grande – SC: 3 ou 4 noites com a virada no Gunnera, no Manicata e no Refúgio 2, com café da manhã servido no chalé. A 3h de Porto Alegre.">
 <link rel="canonical" href="https://www.vilavicenca.com.br/reveillon-praia-grande-sc.html">
 <!-- Página sazonal: fora do índice orgânico. Não afeta Google Ads nem Meta Ads. -->
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#3B5704">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Réveillon longe da festa lotada · Praia Grande – SC | Vila Vicença">
-<meta property="og:description" content="Quatro chalés aos pés dos Canyons. Condições para reservas diretas até 15/11.">
+<meta property="og:description" content="Réveillon nos Canyons de Praia Grande – SC: 3 ou 4 noites com a virada, a partir de R$ 2.550 para o casal.">
 <meta property="og:url" content="https://www.vilavicenca.com.br/reveillon-praia-grande-sc.html">
 <meta property="og:image" content="https://www.vilavicenca.com.br/fotos/reveillon/og-reveillon.jpg">
 <meta property="og:locale" content="pt_BR">
 
-<!-- Fase da campanha: decide ANTES da pintura.
-     Até 15/11/2026 23h59 (Brasília): condições. Depois: "consulte disponibilidade".
-     Teste: ?fase=encerrado  |  ?fase=beneficios -->
-<script>
-  (function(){
-    var FIM = Date.parse('2026-11-16T00:00:00-03:00');
-    var f = new URLSearchParams(location.search).get('fase');
-    var enc = f === 'encerrado' || (f !== 'beneficios' && Date.now() >= FIM);
-    document.documentElement.setAttribute('data-fase', enc ? 'encerrado' : 'beneficios');
-  })();
-</script>
 
 <!-- Consent Mode: igual ao restante do site (default denied). -->
 <script>
@@ -73,10 +74,6 @@ button{font:inherit;}
 .rotulo{font:500 .72rem/1.2 var(--texto);letter-spacing:.2em;text-transform:uppercase;color:var(--musgo);}
 .num{font-family:var(--display);font-size:1.05rem;color:var(--folha);margin-right:12px;letter-spacing:0;}
 
-/* Fases */
-.pos-prazo{display:none!important;}
-[data-fase="encerrado"] .pos-prazo{display:revert!important;}
-[data-fase="encerrado"] .ate-prazo{display:none!important;}
 
 /* Botões */
 .btn{
@@ -123,8 +120,6 @@ button{font:inherit;}
 .hero h1{color:var(--branco);font-size:clamp(3rem,12vw,6.4rem);margin:18px 0 0;max-width:10ch;}
 .hero .sub{margin:22px 0 32px;font-size:clamp(1.02rem,3.6vw,1.16rem);max-width:38ch;color:rgba(237,255,204,.9);}
 .hero-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;}
-.prazo-chip{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;color:var(--claro);}
-.prazo-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--folha);}
 
 /* ===== FATOS ===== */
 .fatos{border-bottom:1px solid var(--fio);}
@@ -136,13 +131,13 @@ button{font:inherit;}
 /* ===== CONDIÇÕES ===== */
 .condicoes{padding:clamp(72px,11vw,140px) 0;}
 .cond-grade{display:grid;gap:44px;}
-.prazo-data{font:300 clamp(4rem,17vw,8.6rem)/.9 var(--display);color:var(--musgo);margin-top:18px;font-variant-numeric:lining-nums;letter-spacing:-.02em;}
-.canal{margin-top:24px;font-size:1.06rem;max-width:36ch;color:var(--apoio);}
+.cond-grade h2{font-size:clamp(2.6rem,9vw,4.6rem);max-width:12ch;margin-top:16px;}
+.argumento{font-size:1.14rem;line-height:1.6;color:var(--tinta);max-width:40ch;}
+.cond-grade .btn{margin-top:30px;}
 .lista{list-style:none;margin:0;padding:0;counter-reset:i;}
 .lista li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:20px 0;border-top:1px solid var(--fio);font-size:1.08rem;color:var(--tinta);}
 .lista li:last-child{border-bottom:1px solid var(--fio);}
 .lista li::before{counter-increment:i;content:"0" counter(i);font:300 1.1rem var(--display);color:var(--folha);}
-.cond-enc h2{font-size:clamp(2.6rem,9vw,4.6rem);max-width:14ch;margin:16px 0 30px;}
 
 /* ===== ESCOLHA ===== */
 .escolha{padding:0 0 clamp(72px,11vw,140px);}
@@ -159,7 +154,7 @@ button{font:inherit;}
 .cartao .desc{color:var(--apoio);max-width:40ch;}
 .cartao-rodape{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-top:10px;padding-top:16px;border-top:1px solid var(--fio);}
 .cartao-preco{font:300 1.7rem var(--display);color:var(--musgo);}
-.cartao-preco small{font:400 .86rem var(--texto);color:var(--apoio);margin-left:6px;}
+.cartao-preco small{display:block;margin-top:4px;font:400 .86rem var(--texto);color:var(--apoio);}
 .cartao .ir{font-weight:500;color:var(--musgo);font-size:.95rem;}
 .cartao .ir::after{content:" →";transition:margin .25s;}
 .cartao:hover .ir::after{margin-left:4px;}
@@ -197,8 +192,6 @@ button{font:inherit;}
 .valor dt{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,255,204,.7);}
 .valor dd{margin:4px 0 0;font-size:1rem;color:var(--claro);}
 .valor .btn{width:100%;margin-top:26px;}
-.valor .fino{margin-top:14px;font-size:.82rem;color:rgba(237,255,204,.7);text-align:center;}
-.valor .enc-txt{font:300 clamp(2rem,7vw,2.6rem)/1.08 var(--display);color:var(--branco);margin-top:14px;}
 
 .area{margin-top:clamp(56px,8vw,88px);padding:28px 0 0;border-top:1px solid var(--fio);display:grid;gap:10px;}
 .area p{max-width:60ch;color:var(--apoio);}
@@ -351,13 +344,12 @@ body.cookie-aberto .barra{transform:translateY(110%);}
   <div class="hero-texto">
     <p class="rotulo">Réveillon 2026/27 · Praia Grande – SC · Canyons</p>
     <h1>Vire o ano longe da festa lotada.</h1>
-    <p class="sub">Quatro chalés aos pés dos Canyons, café da manhã na cesta e a meia-noite em silêncio, só com quem você escolheu.</p>
+    <p class="sub">Três chalés aos pés dos Canyons, café da manhã na cesta e a meia-noite em silêncio, só com quem você escolheu.</p>
     <div class="hero-acoes">
       <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="" data-posicao="hero">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3C8.5 21.5 10.2 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4 15 3.5 13.5 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.2 12 20.2zm5.5-5.8c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5.2-.4c.1-.2 0-.4 0-.5L9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/></svg>
-        <span class="ate-prazo">Reservar meu Réveillon</span><span class="pos-prazo">Consultar disponibilidade</span>
+        <span>Consultar disponibilidade</span>
       </a>
-      <p class="prazo-chip ate-prazo">Condições até 15/11</p>
     </div>
   </div>
 </section>
@@ -365,33 +357,25 @@ body.cookie-aberto .barra{transform:translateY(110%);}
 <!-- 2. FATOS RÁPIDOS -->
 <section class="fatos" aria-label="Resumo">
   <ul>
-    <li><strong>4 noites</strong>com a virada de 31/12</li>
+    <li><strong>3 ou 4 noites</strong>com a virada de 31/12</li>
     <li><strong>Café na cesta</strong>todas as manhãs, no chalé</li>
-    <li><strong>Só 4 chalés</strong>dois Premium e dois Refúgio</li>
+    <li><strong>Só 3 chalés</strong>Gunnera, Manicata e Refúgio 2</li>
     <li><strong>Atendimento direto</strong>pelo WhatsApp, com quem cuida do chalé</li>
   </ul>
 </section>
 
-<!-- 3. CONDIÇÕES ATÉ 15/11 -->
+<!-- 3. O ANO-NOVO NUMA SEXTA -->
 <section class="condicoes" aria-labelledby="t-cond">
   <div class="wrap">
-    <div class="cond-grade ate-prazo revela">
+    <div class="cond-grade revela">
       <div>
-        <p class="rotulo" id="t-cond">Condições para reservas feitas até</p>
-        <p class="prazo-data">15/11/2026</p>
-        <p class="canal">Só na reserva direta com a gente, pelo WhatsApp, site ou Instagram. Você combina tudo com quem cuida do seu chalé.</p>
+        <p class="rotulo">De 29/12 a 04/01 · mínimo de 3 noites</p>
+        <h2 id="t-cond">O Ano-Novo cai numa sexta.</h2>
       </div>
-      <ul class="lista">
-        <li>Café da manhã em cesta no chalé, em todas as manhãs</li>
-        <li>Check-in e check-out flexíveis, conforme disponibilidade</li>
-        <li>Kit de boas-vindas de Ano Novo</li>
-        <li>15% de desconto nos passeios com nossos parceiros</li>
-      </ul>
-    </div>
-    <div class="cond-enc pos-prazo">
-      <p class="rotulo">Réveillon 2026/27</p>
-      <h2>Consulte a disponibilidade para a virada.</h2>
-      <a class="btn btn-musgo" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="" data-posicao="condicoes">Consultar disponibilidade</a>
+      <div>
+        <p class="argumento">Quem chega na quinta, 31, e sai na segunda, 4, fica quatro noites sem perder um dia de trabalho. A quarta noite sai por R$ 700 nos Premium e por R$ 490 no Refúgio 2, o preço de uma diária comum de meio de semana.</p>
+        <a class="btn btn-musgo" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="" data-posicao="condicoes">Consultar disponibilidade</a>
+      </div>
     </div>
   </div>
 </section>
@@ -409,21 +393,21 @@ body.cookie-aberto .barra{transform:translateY(110%);}
         <div class="cartao-corpo">
           <p class="rotulo">Gunnera · Manicata</p>
           <h3>Chalés Premium</h3>
-          <p class="desc">Para o casal que quer acordar no primeiro dia do ano com a serra na janela.</p>
+          <p class="desc">Para o casal que quer acordar no primeiro dia do ano com os Canyons na janela.</p>
           <div class="cartao-rodape">
-            <p class="cartao-preco ate-prazo">R$ 1.200<small>por noite</small></p>
+            <p class="cartao-preco">R$ 3.900<small>3 noites · R$ 4.600 em 4 noites</small></p>
             <span class="ir">Ver os chalés</span>
           </div>
         </div>
       </a>
       <a class="cartao revela" href="#refugios">
-        <figure><img src="/fotos/refugio03-4.webp" alt="Interior de um Chalé Refúgio, em madeira, com cama e hidro" width="1600" height="1200" loading="lazy" decoding="async"></figure>
+        <figure><img src="/fotos/refugio02-3.webp" alt="Hidro do Refúgio 2, em madeira" width="1600" height="1200" loading="lazy" decoding="async"></figure>
         <div class="cartao-corpo">
-          <p class="rotulo">Refúgio 2 · Refúgio 3</p>
+          <p class="rotulo">Refúgio 2</p>
           <h3>Chalés Refúgio</h3>
           <p class="desc">Para virar o ano a dois ou com a família, com tempo para ficar.</p>
           <div class="cartao-rodape">
-            <p class="cartao-preco ate-prazo">R$ 670<small>por noite</small></p>
+            <p class="cartao-preco">R$ 2.550<small>3 noites · R$ 3.040 em 4 noites</small></p>
             <span class="ir">Ver os chalés</span>
           </div>
         </div>
@@ -475,19 +459,13 @@ body.cookie-aberto .barra{transform:translateY(110%);}
       <aside class="cat-aside" aria-label="Valores dos Chalés Premium">
         <div class="valor">
           <p class="rotulo">Chalés Premium · Réveillon</p>
-          <div class="ate-prazo">
-            <p class="preco"><strong>R$ 1.200</strong><span>por noite · casal, com café</span></p>
-            <dl>
-              <div class="linha"><dt>Pacote de 4 noites</dt><dd>R$ 4.800, com a noite de 31/12</dd></div>
-              <div class="linha"><dt>Pagamento</dt><dd>R$ 2.400 na reserva e R$ 2.400 no check-in, ou até 5x de R$ 960 no cartão</dd></div>
-            </dl>
-            <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="um Chalé Premium" data-posicao="valor-premium">Reservar um Chalé Premium</a>
-            <p class="fino">Condição para reservas diretas até 15/11</p>
-          </div>
-          <div class="pos-prazo">
-            <p class="enc-txt">Consulte as datas dos Chalés Premium.</p>
-            <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="um Chalé Premium" data-posicao="valor-premium">Consultar disponibilidade</a>
-          </div>
+          <p class="preco"><strong>R$ 3.900</strong><span>3 noites · casal, com café da manhã servido no chalé</span></p>
+          <dl>
+            <div class="linha"><dt>4 noites</dt><dd>R$ 4.600</dd></div>
+            <div class="linha"><dt>Datas</dt><dd>De 29/12 a 04/01, com a noite de 31/12 · mínimo de 3 noites</dd></div>
+            <div class="linha"><dt>Pagamento</dt><dd>Entrada de 50% para garantir a data e o restante até 7 dias antes do check-in</dd></div>
+          </dl>
+          <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="um Chalé Premium" data-posicao="valor-premium">Consultar disponibilidade</a>
         </div>
       </aside>
     </div>
@@ -519,38 +497,19 @@ body.cookie-aberto .barra{transform:translateY(110%);}
           <p class="galeria-dica">Deslize para ver mais · toque para ampliar</p>
           <p class="chale-acao"><a class="link" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="o Refúgio 2" data-posicao="refugio2">Quero o Refúgio 2 no Réveillon</a></p>
         </article>
-
-        <article class="chale">
-          <div class="chale-cab"><h3>Refúgio 3</h3><span class="cap">Para o casal</span></div>
-          <p class="desc">Compacto e reservado, com hidro e lareira para as noites frescas da serra.</p>
-          <ul class="specs"><li>Hidro</li><li>Lareira</li><li>Para o casal</li></ul>
-          <div class="galeria" data-galeria>
-            <button type="button" aria-label="Ampliar foto: hidro do Refúgio 3"><img src="/fotos/refugio03-2.webp" alt="Hidro do Refúgio 3" width="1201" height="1600" loading="lazy" decoding="async"></button>
-            <button type="button" aria-label="Ampliar foto: interior do Refúgio 3"><img src="/fotos/refugio03-4.webp" alt="Interior do Refúgio 3 com cama e hidro" width="1600" height="1200" loading="lazy" decoding="async"></button>
-            <button type="button" aria-label="Ampliar foto: Refúgio 3 por fora"><img src="/fotos/refugio03-3.webp" alt="Refúgio 3 visto de fora, entre as árvores" width="1200" height="900" loading="lazy" decoding="async"></button>
-          </div>
-          <p class="galeria-dica">Deslize para ver mais · toque para ampliar</p>
-          <p class="chale-acao"><a class="link" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="o Refúgio 3" data-posicao="refugio3">Quero o Refúgio 3 no Réveillon</a></p>
-        </article>
       </div>
 
       <aside class="cat-aside" aria-label="Valores dos Chalés Refúgio">
         <div class="valor">
-          <p class="rotulo">Chalés Refúgio · Réveillon</p>
-          <div class="ate-prazo">
-            <p class="preco"><strong>R$ 670</strong><span>por noite · casal, com café</span></p>
-            <dl>
-              <div class="linha"><dt>Pacote de 4 noites</dt><dd>R$ 2.680, com a noite de 31/12</dd></div>
-              <div class="linha"><dt>Pagamento</dt><dd>R$ 1.340 na reserva e R$ 1.340 no check-in, ou até 5x de R$ 536 no cartão</dd></div>
-              <div class="linha"><dt>Família no Refúgio 2</dt><dd>R$ 150 por pessoa extra, por noite</dd></div>
-            </dl>
-            <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="um Chalé Refúgio" data-posicao="valor-refugios">Reservar um Chalé Refúgio</a>
-            <p class="fino">Condição para reservas diretas até 15/11</p>
-          </div>
-          <div class="pos-prazo">
-            <p class="enc-txt">Consulte as datas dos Chalés Refúgio.</p>
-            <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="um Chalé Refúgio" data-posicao="valor-refugios">Consultar disponibilidade</a>
-          </div>
+          <p class="rotulo">Refúgio 2 · Réveillon</p>
+          <p class="preco"><strong>R$ 2.550</strong><span>3 noites · casal, com café da manhã servido no chalé</span></p>
+          <dl>
+            <div class="linha"><dt>4 noites</dt><dd>R$ 3.040</dd></div>
+            <div class="linha"><dt>Datas</dt><dd>De 29/12 a 04/01, com a noite de 31/12 · mínimo de 3 noites</dd></div>
+            <div class="linha"><dt>Pagamento</dt><dd>Entrada de 50% para garantir a data e o restante até 7 dias antes do check-in</dd></div>
+            <div class="linha"><dt>Hóspede extra</dt><dd>R$ 150 por pessoa, por noite</dd></div>
+          </dl>
+          <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="o Refúgio 2" data-posicao="valor-refugios">Consultar disponibilidade</a>
         </div>
       </aside>
     </div>
@@ -568,10 +527,9 @@ body.cookie-aberto .barra{transform:translateY(110%);}
     <p class="rotulo">Como funciona</p>
     <h2 id="t-regras">Tudo combinado antes de você chegar.</h2>
     <ol class="passos">
-      <li><span class="n">01</span><h3>Quatro noites com a virada</h3><p>A estadia inclui a noite de 31/12. Por exemplo: de 29/12 a 02/01 ou de 30/12 a 03/01.</p></li>
-      <li class="ate-prazo"><span class="n">02</span><h3>Mais noites, mesma diária</h3><p>Cinco noites saem por R$ 6.000 nos Premium e R$ 3.350 nos Refúgio.</p></li>
-      <li><span class="n ate-prazo">03</span><span class="n pos-prazo">02</span><h3>Café na cesta</h3><p>Chega no chalé todas as manhãs, das 7h30 às 9h30.</p></li>
-      <li><span class="n ate-prazo">04</span><span class="n pos-prazo">03</span><h3>Horários flexíveis</h3><p>Check-in e check-out flexíveis, conforme disponibilidade. Você combina com a gente pelo WhatsApp.</p></li>
+      <li><span class="n">01</span><h3>Três ou quatro noites com a virada</h3><p>A estadia inclui a noite de 31/12, entre 29/12 e 04/01. Por exemplo: de 31/12 a 04/01, ou de 29/12 a 01/01.</p></li>
+      <li><span class="n">02</span><h3>Café na cesta</h3><p>Chega no chalé todas as manhãs, das 7h30 às 9h30.</p></li>
+      <li><span class="n">03</span><h3>Horários flexíveis</h3><p>Check-in e check-out flexíveis, conforme disponibilidade. Você combina com a gente pelo WhatsApp.</p></li>
     </ol>
   </div>
 </section>
@@ -582,7 +540,7 @@ body.cookie-aberto .barra{transform:translateY(110%);}
     <p class="rotulo" id="t-prova">O que dizem os hóspedes</p>
     <div class="nota" style="margin-top:18px">
       <strong>4,9</strong>
-      <span><span class="estrelas" aria-hidden="true">★★★★★</span><br>43 avaliações no Google</span>
+      <span><span class="estrelas" aria-hidden="true">★★★★★</span><br>47 avaliações no Google</span>
     </div>
     <div class="depo">
       <figure class="destaque revela">
@@ -636,11 +594,10 @@ body.cookie-aberto .barra{transform:translateY(110%);}
 <section class="final" aria-labelledby="t-final">
   <img src="/fotos/reveillon/gun-f39.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async">
   <div class="wrap">
-    <h2 id="t-final" class="ate-prazo">Quatro chalés. Uma virada em silêncio.</h2>
-    <h2 class="pos-prazo">Ainda dá para virar o ano aqui.</h2>
+    <h2 id="t-final">Ainda dá para virar o ano aqui.</h2>
     <a class="btn btn-claro" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="" data-posicao="final">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3C8.5 21.5 10.2 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4 15 3.5 13.5 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.2 12 20.2zm5.5-5.8c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5.2-.4c.1-.2 0-.4 0-.5L9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/></svg>
-      <span class="ate-prazo">Reservar até 15/11</span><span class="pos-prazo">Consultar disponibilidade</span>
+      <span>Consultar disponibilidade</span>
     </a>
   </div>
 </section>
@@ -655,8 +612,7 @@ body.cookie-aberto .barra{transform:translateY(110%);}
 
 <!-- Barra fixa (celular) -->
 <div class="barra" id="barra">
-  <p class="txt ate-prazo"><strong>Réveillon 2026/27</strong>Condições até 15/11</p>
-  <p class="txt pos-prazo"><strong>Réveillon 2026/27</strong>Consulte as datas</p>
+  <p class="txt"><strong>Réveillon 2026/27</strong>Consulte as datas</p>
   <a class="btn btn-musgo" href="https://wa.me/5548988442348?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20R%C3%A9veillon%20e%20quero%20consultar%20a%20disponibilidade.%20(ref%20RV1)" data-wa data-chale="" data-posicao="barra">Reservar</a>
 </div>
 
@@ -701,11 +657,9 @@ body.cookie-aberto .barra{transform:translateY(110%);}
     else if (fonte === 'whatsapp') ref = 'RVW';
     try { if (ref) sessionStorage.setItem('vv_ref_reveillon', ref); else ref = sessionStorage.getItem('vv_ref_reveillon'); } catch(e) {}
     if (!ref) ref = 'RV1';
-    var enc = document.documentElement.getAttribute('data-fase') === 'encerrado';
 
     function mensagem(chale){
-      if (enc) return 'Olá! Vi a página de Réveillon e quero consultar a disponibilidade' + (chale ? ' para ' + chale : '') + '. (ref ' + ref + ')';
-      return 'Olá! Vi a página de Réveillon e quero reservar' + (chale ? ' ' + chale : '') + '. (ref ' + ref + ')';
+      return 'Olá! Vi a página de Réveillon e quero consultar a disponibilidade' + (chale ? ' para ' + chale : '') + '. (ref ' + ref + ')';
     }
 
     document.querySelectorAll('[data-wa]').forEach(function(el){
