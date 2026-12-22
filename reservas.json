@@ -92,5 +92,6 @@
 {"cad": 339, "nome": "Jucimar", "chale": "Refúgio 03", "ci": "27/12/2026", "co": "29/12/2026"},
 {"cad": 340, "nome": "Bruno", "chale": "Chalé Gunnera", "ci": "27/12/2026", "co": "30/12/2026"},
 {"cad": 341, "nome": "Victória", "chale": "Chalé Gunnera", "ci": "01/03/2027", "co": "04/03/2027"},
-  {"cad": 342, "nome": "Márcio", "chale": "Chalé Manicata", "ci": "02/01/2027", "co": "04/01/2027"}
+  {"cad": 342, "nome": "Márcio", "chale": "Chalé Manicata", "ci": "02/01/2027", "co": "04/01/2027"},
+  {"cad":343,"nome":"Tamires","chale":"Chalé Manicata","ci":"24/12/2026","co":"26/12/2026"}
 ]
