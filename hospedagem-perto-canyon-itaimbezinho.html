@@ -38,6 +38,10 @@
     'ad_personalization': 'denied',
     'analytics_storage': 'denied'
   });
+  // Quem já aceitou os cookies em visita anterior: reaplica o aceite antes de o GTM carregar.
+  if (/(?:^|;\s*)vv_consent=granted(?:;|$)/.test(document.cookie)) {
+    gtag('consent', 'update', {'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});
+  }
 </script>
 <!-- Google Tag Manager: contêiner oficial da Vila Vicença (GTM-KV6BH6Z3).
      Carrega sempre — o Consent Mode acima (default denied) já impede

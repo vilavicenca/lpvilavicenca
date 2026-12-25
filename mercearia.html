@@ -17,6 +17,10 @@ gtag('consent', 'default', {
   'ad_personalization': 'denied',
   'analytics_storage': 'denied'
 });
+  // Quem já aceitou os cookies em visita anterior: reaplica o aceite antes de o GTM carregar.
+  if (/(?:^|;\s*)vv_consent=granted(?:;|$)/.test(document.cookie)) {
+    gtag('consent', 'update', {'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});
+  }
 </script>
 <!-- Google Tag Manager: mesmo contêiner oficial usado no site (GTM-KV6BH6Z3) -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
