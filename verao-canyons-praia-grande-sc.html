@@ -120,6 +120,14 @@ section{padding:clamp(56px, 10vw, 104px) 0;}
 .hero h1{max-width:19ch;}
 .hero .linha{max-width:34ch;font-size:1.08rem;color:var(--papel);margin-bottom:1.6em;}
 
+/* Jantar incluído */
+.hero .oferta-topo{margin:0 0 1.6em;padding-top:16px;border-top:1px solid var(--fio);max-width:36rem;}
+.oferta-topo strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.55rem, 6vw, 2.1rem);line-height:1.15;color:var(--ouro-claro);margin-bottom:6px;}
+.oferta .cat-grade{align-items:center;}
+.oferta img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;}
+.oferta .preco{margin:26px 0 0;padding:20px;border:1px solid var(--fio);background:var(--folha);font-family:var(--display);font-size:clamp(1.4rem, 4.6vw, 1.75rem);line-height:1.25;color:var(--ouro-claro);}
+@media (min-width:860px){.oferta .cat-grade{grid-template-columns:5fr 6fr;}}
+
 /* Categorias */
 .cat-grade{display:grid;gap:clamp(28px, 5vw, 56px);align-items:start;}
 .cat-fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -167,10 +175,12 @@ section{padding:clamp(56px, 10vw, 104px) 0;}
 .lista li::before{content:"";position:absolute;left:4px;top:1.45em;width:14px;height:1px;background:var(--ouro);}
 .duas{display:grid;gap:clamp(36px, 6vw, 64px);}
 @media (min-width:860px){.duas{grid-template-columns:1fr 1fr;}}
-.tres-noites p:not(.rotulo){font-family:var(--display);font-size:clamp(1.35rem, 3.8vw, 1.7rem);line-height:1.3;color:var(--papel);}
+.diretas{gap:0 clamp(36px, 6vw, 64px);align-items:end;}
+.diretas .direta-foto{margin-bottom:22px;}
+@media (min-width:860px){.diretas .direta-foto{margin-bottom:0;}}
 
 /* Experiências */
-.exp-fotos{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;margin:22px 0 34px;}
+.exp-fotos{display:grid;grid-template-columns:repeat(2, 1fr);gap:10px;margin:22px 0 34px;max-width:44rem;}
 .exp-fotos figure{margin:0;}
 .exp-fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;}
 .exp-fotos figcaption{margin-top:8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);}
@@ -281,6 +291,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h1>Verão nos Canyons de <span class="nq">Praia Grande – SC</span></h1>
     <p class="linha">Gunnera e Manicata, de frente para o Canyon Malacara, a 3&nbsp;km da trilha.</p>
+    <p class="oferta-topo"><strong>O jantar chega no chalé.</strong>2 noites de domingo a quinta: <span class="nq">R$&nbsp;1.560</span> para o casal, em até 5x.</p>
     <a class="btn" href="https://wa.me/5548988442348?text=Oi!%20Vi%20a%20p%C3%A1gina%20de%20ver%C3%A3o%20no%20site%20e%20quero%20saber%20as%20datas.%20(ref%20VSI)" data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Consultar datas no WhatsApp</a>
   </div>
 </section>
@@ -293,6 +304,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#onde-fica">Onde fica</a>
   </div>
 </nav>
+
+<!-- 1b. JANTAR INCLUÍDO — estadias de 10/01 a 31/03/2027, exceto Carnaval e Páscoa -->
+<section class="oferta alt" id="jantar" aria-labelledby="t-jantar">
+  <div class="wrap cat-grade">
+    <img src="/fotos/verao/exp-refeicao.webp" alt="Jantar para dois servido na mesa do chalé, à luz de velas" width="520" height="650" loading="lazy" decoding="async">
+    <div class="cat-texto">
+      <h2 id="t-jantar">O jantar chega no chalé.</h2>
+      <p>No Gunnera e no Manicata, a partir de 2 noites, café da manhã e 1 jantar por noite para o casal estão incluídos. Se preferir, troque o jantar por almoço.</p>
+      <p class="preco">2 noites de domingo a quinta: <span class="nq">R$&nbsp;1.560</span> para o casal, em até 5x.</p>
+      <p class="nota">Estadias de 10/01 a 31/03/2027, exceto Carnaval e Páscoa. Bebidas à parte.</p>
+    </div>
+  </div>
+</section>
 
 <!-- 2. PREMIUM — Gunnera e Manicata. Desde 17/12/2026 a página vende só o Premium. -->
 <section id="premium" aria-labelledby="t-premium">
@@ -307,7 +331,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="rotulo">Chalés Premium</p>
         <h2 id="t-premium">Gunnera e Manicata</h2>
         <p>A hidromassagem fica embaixo de uma claraboia, de frente para o Canyon Malacara. De noite, o céu inteiro.</p>
-        <p>O café da manhã é servido no chalé. De domingo a quinta, a saída é às 16h.</p>
+        <p>O café da manhã é servido no chalé. Saída até 15h de domingo a quinta, conforme as reservas do dia.</p>
         <table class="tarifas">
           <caption>Diárias de verão — Gunnera e Manicata</caption>
           <thead><tr><th scope="col">Estadia</th><th scope="col">Diária</th></tr></thead>
@@ -361,22 +385,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<!-- 4. EM TODAS AS RESERVAS + 3 NOITES -->
+<!-- 4. EM TODAS AS RESERVAS -->
 <section aria-labelledby="t-direto">
-  <div class="wrap duas">
+  <div class="wrap duas diretas">
     <div>
       <h2 id="t-direto">Em todas as reservas feitas direto conosco</h2>
       <img class="direta-foto" src="/fotos/verao/cafe-mesa.webp" alt="Café da manhã servido no deck do chalé, com pães, suco e café" width="600" height="400" loading="lazy" decoding="async">
+    </div>
+    <div>
       <ul class="lista">
         <li>Café da manhã servido no chalé</li>
         <li>Hidromassagem em todos os chalés</li>
         <li>Chalé inteiro e privativo</li>
-        <li>Check-in ao meio-dia e saída às 16h, conforme a disponibilidade do dia</li>
+        <li>Check-in ao meio-dia, conforme a disponibilidade do dia</li>
+        <li>Saída até 15h de domingo a quinta, conforme as reservas do dia</li>
       </ul>
-    </div>
-    <div class="tres-noites">
-      <h2>Ficando 3 noites</h2>
-      <p>Ficando 3 noites no Gunnera ou no Manicata, a massagem do casal no chalé é por nossa conta.</p>
     </div>
   </div>
 </section>
@@ -386,9 +409,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2 id="t-pagar">Como pagar</h2>
     <ul class="lista">
-      <li>No Pix, pagando tudo de uma vez: 5% de desconto.</li>
+      <li>Cartão em até 5x ou Pix. O jantar está incluído nos dois.</li>
       <li>No Pix, a partir de 2 noites: metade agora e metade no check-in.</li>
-      <li>No cartão: em até 5x, ou até 3x nas estadias de uma noite.</li>
+      <li>Nas estadias de uma noite, cartão em até 3x.</li>
     </ul>
     <div class="cancelar">
       <h3>Se precisar cancelar</h3>
@@ -403,16 +426,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="rotulo">Dentro do chalé</p>
     <h2 id="t-exp">O que levamos até o seu chalé</h2>
     <div class="exp-fotos">
-      <figure><img src="/fotos/verao/exp-refeicao.webp" alt="Jantar para dois servido na mesa do chalé, à luz de velas" width="520" height="650" loading="lazy" decoding="async"><figcaption>Almoço ou jantar</figcaption></figure>
       <figure><img src="/fotos/verao/exp-massagem.webp" alt="Massagem dentro do chalé" width="520" height="650" loading="lazy" decoding="async"><figcaption>Spa day</figcaption></figure>
       <figure><img src="/fotos/verao/exp-decorado.webp" alt="Chalé decorado com balões de coração, pétalas e flores" width="520" height="650" loading="lazy" decoding="async"><figcaption>Decoração</figcaption></figure>
     </div>
     <ul class="lista">
       <li>O café da manhã já está incluso e é servido lá dentro.</li>
-      <li>Almoço ou jantar servido na sua mesa.</li>
       <li>Massagem do casal, dentro do chalé.</li>
       <li>Decoração para aniversário, pedido de casamento, ou o que vocês quiserem marcar.</li>
     </ul>
+    <p class="nota">Bebidas, decoração, massagem e 3ª pessoa são cobradas à parte. Estadias de 1 noite não incluem jantar.</p>
     <p class="fecho">Nada disso exige sair daqui. Vocês combinam quando reservarem, ou na chegada.</p>
   </div>
 </section>
